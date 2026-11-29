@@ -1,7 +1,7 @@
 # heart-disease-predictor
 Predicting heart disease risk from clinical data, from EDA to a deployed, explainable ML app (scikit-learn · FastAPI · Streamlit · Docker).
 
-**Work in progress** — currently in the data exploration phase.
+**Work in progress** — currently in the model training and evaluation phase.
 
 An end-to-end machine learning project that predicts the risk of heart disease from clinical measurements, explains each prediction, and serves it through a web app.
 
@@ -34,7 +34,7 @@ An end-to-end machine learning project that predicts the risk of heart disease f
 ## Roadmap
 
 - [x] Project setup
-- [ ] Exploratory data analysis
+- [x] Exploratory data analysis
 - [ ] Model training and evaluation
 - [ ] Model explainability (SHAP)
 - [ ] FastAPI backend
