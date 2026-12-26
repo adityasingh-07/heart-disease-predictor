@@ -1,0 +1,6 @@
+{
+  "threshold": 0.3,
+  "recall": 0.964,
+  "precision": 0.73,
+  "roc_auc": 0.958
+}
