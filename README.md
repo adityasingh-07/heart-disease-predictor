@@ -21,7 +21,7 @@ An end-to-end machine learning project that predicts the risk of heart disease f
 
 ## Project structure
 
-​```
+```
 ├── data/        # Raw and processed data
 ├── notebooks/   # Exploratory analysis
 ├── src/         # Training and preprocessing code
@@ -29,7 +29,7 @@ An end-to-end machine learning project that predicts the risk of heart disease f
 ├── app/         # Streamlit frontend
 ├── tests/       # Unit tests
 └── models/      # Saved model artifacts
-​```
+```
 
 ## Roadmap
 
@@ -43,13 +43,13 @@ An end-to-end machine learning project that predicts the risk of heart disease f
 
 ## Running locally
 
-​```bash
+```bash
 git clone https://github.com/adityasingh-07/heart-disease-predictor.git
 cd heart-disease-predictor
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-​```
+```
 
 ## Tech stack
 
