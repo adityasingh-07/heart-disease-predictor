@@ -61,3 +61,12 @@ def predict(patient: Patient):
         "high_risk": probability >= metrics["threshold"],
         "reasons": top_reasons(row),
     }
+
+
+@app.get("/model-info")
+def model_info():
+    return {
+        "model": type(pipeline.named_steps["model"]).__name__,
+        "features": list(Patient.model_fields),
+        "test_metrics": metrics,
+    }
