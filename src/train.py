@@ -68,6 +68,8 @@ def main():
 
     MODEL_DIR.mkdir(exist_ok=True)
     joblib.dump(pipeline, MODEL_DIR / "model.joblib")
+    background = pipeline.named_steps["preprocessor"].transform(X_train)
+    joblib.dump(background, MODEL_DIR / "background.joblib")
     (MODEL_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2))
     print(metrics)
 
