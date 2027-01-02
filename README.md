@@ -37,7 +37,7 @@ An end-to-end machine learning project that predicts the risk of heart disease f
 - [x] Exploratory data analysis
 - [x] Model training and evaluation
 - [x] Model explainability (SHAP)
-- [ ] FastAPI backend
+- [x] FastAPI backend
 - [ ] Streamlit frontend
 - [ ] Docker and deployment
 
