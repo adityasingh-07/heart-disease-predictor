@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import precision_score, recall_score, roc_auc_score
+from sklearn.metrics import precision_score, recall_score, roc_auc_score, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -20,6 +20,7 @@ COLUMNS = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
            "thalach", "exang", "oldpeak", "slope", "ca", "thal", "target"]
 NUMERICAL_COLS = ["age", "trestbps", "chol", "thalach", "oldpeak", "ca"]
 CATEGORICAL_COLS = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
+
 
 
 def load_data():
@@ -64,6 +65,7 @@ def main():
         "recall": round(recall_score(y_test, preds), 3),
         "precision": round(precision_score(y_test, preds), 3),
         "roc_auc": round(roc_auc_score(y_test, probs), 3),
+        "confusion_matrix": confusion_matrix(y_test, preds).tolist(),
     }
 
     MODEL_DIR.mkdir(exist_ok=True)
