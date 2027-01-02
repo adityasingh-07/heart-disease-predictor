@@ -4,6 +4,11 @@ import streamlit as st
 API_URL = "http://127.0.0.1:8000"
 
 st.title("Heart Disease Risk Predictor")
+st.info(
+    "This is an educational project, not a medical tool, and it can be wrong. "
+    "If you're worried about your heart, please talk to a doctor. "
+    "If you have chest pain right now, get emergency help."
+)
 
 SEX = {"Female": 0, "Male": 1}
 YES_NO = {"No": 0, "Yes": 1}
@@ -11,6 +16,21 @@ CHEST_PAIN = {"Typical angina": 1, "Atypical angina": 2, "Non-anginal pain": 3, 
 ECG = {"Normal": 0, "ST-T wave abnormality": 1, "Left ventricular hypertrophy": 2}
 SLOPE = {"Upsloping": 1, "Flat": 2, "Downsloping": 3}
 THAL = {"Normal": 3, "Fixed defect": 6, "Reversible defect": 7}
+FEATURE_NAMES = {
+    "age": "Age", "sex": "Sex", "cp": "Chest pain type", "trestbps": "Resting blood pressure",
+    "chol": "Cholesterol", "fbs": "Fasting blood sugar", "restecg": "Resting ECG",
+    "thalach": "Maximum heart rate", "exang": "Chest pain during exercise",
+    "oldpeak": "ST depression", "slope": "Slope of ST segment",
+    "ca": "Number of major vessels", "thal": "Thallium scan result",
+}
+
+def describe(push):
+    size = abs(push)
+    if size >= 1:
+        return "strongly"
+    if size >= 0.4:
+        return "moderately"
+    return "slightly"
 
 
 with st.form("patient_form"):
@@ -56,3 +76,10 @@ if submitted:
         st.warning("Flagged as higher risk")
     else:
         st.success("Flagged as lower risk")
+
+    st.subheader("What influenced this result most")
+    for reason in result["reasons"]:
+        name = FEATURE_NAMES[reason["feature"]]
+        arrow = "🔺" if reason["effect"] == "raises" else "🔻"
+        st.write(f"{arrow} **{name}** {describe(reason['push'])} {reason['effect']} the predicted risk")
+    st.caption("Compared with the average patient in the training data.")
