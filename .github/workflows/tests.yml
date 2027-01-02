@@ -1,0 +1,22 @@
+name: Tests
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install packages
+        run: pip install -r api/requirements.txt pytest httpx
+
+      - name: Run tests
+        run: python -m pytest
