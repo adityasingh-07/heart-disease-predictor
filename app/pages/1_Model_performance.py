@@ -13,7 +13,7 @@ except requests.RequestException:
     st.error("Could not load the model details. Is the API running?")
     st.stop()
 
-metrics = response.json()["___"]
+metrics = response.json()["test_metrics"]
 
 st.header("Results on 61 unseen patients")
 a, b, c = st.columns(3)
